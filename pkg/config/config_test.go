@@ -160,6 +160,59 @@ func TestLoadConfigFromFile_InvalidYAML(t *testing.T) {
 	}
 }
 
+func TestLoadConfigFromFile_ErrorsPreserveOriginal(t *testing.T) {
+	tests := []struct {
+		name    string
+		config  string
+		message string
+	}{
+		{
+			name:    "invalid modern field type",
+			config:  "version: v1alpha1\nkubeconfigStores: not-a-list\n",
+			message: "Fix the reported YAML syntax or field types",
+		},
+		{
+			name:    "incomplete modern config",
+			config:  "kind: SwitchConfig\nshowPreview: false\n",
+			message: "Add version: v1alpha1 and kubeconfigStores",
+		},
+		{
+			name: "unsupported legacy store",
+			config: `kind: SwitchConfig
+kubeconfigPaths:
+  - path: /tmp/kube
+    store: unsupported
+`,
+			message: `unsupported; use "filesystem" or "vault"`,
+		},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			path := filepath.Join(t.TempDir(), "switch-config.yaml")
+			if err := os.WriteFile(path, []byte(test.config), 0o600); err != nil {
+				t.Fatalf("write config: %v", err)
+			}
+
+			_, err := LoadConfigFromFile(path)
+			if err == nil || !strings.Contains(err.Error(), test.message) {
+				t.Fatalf("LoadConfigFromFile() error = %v, want it to contain %q", err, test.message)
+			}
+
+			got, readErr := os.ReadFile(path)
+			if readErr != nil {
+				t.Fatalf("read original config: %v", readErr)
+			}
+			if string(got) != test.config {
+				t.Fatalf("config changed on error:\n got: %q\nwant: %q", got, test.config)
+			}
+			if _, err := os.Stat(path + ".old"); !os.IsNotExist(err) {
+				t.Fatalf("unexpected migration backup after error: %v", err)
+			}
+		})
+	}
+}
+
 func TestMigrateConfig_WritesBackupAndNewFile(t *testing.T) {
 	tmp := t.TempDir()
 	path := filepath.Join(tmp, "switch.yaml")
