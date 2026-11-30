@@ -206,14 +206,15 @@ func initialize() ([]storetypes.KubeconfigStore, *types.Config, error) {
 		logrus.SetLevel(logrus.DebugLevel)
 	}
 
-	config, err := switchconfig.LoadConfigFromFile(util.ExpandEnv(configPath))
+	configFilePath := util.ExpandEnv(configPath)
+	config, err := switchconfig.LoadConfigFromFile(configFilePath)
 	if err != nil {
 		return nil, nil, fmt.Errorf("failed to read switch config file: %w", err)
 	}
 
 	if config != nil {
 		if errList := validation.ValidateConfig(config); len(errList) > 0 {
-			return nil, nil, fmt.Errorf("the switch configuration file contains errors: %s", errList.ToAggregate().Error())
+			return nil, nil, fmt.Errorf("switch configuration file %q contains errors: %s\nFix the listed fields and retry. The file was left unchanged.", configFilePath, errList.ToAggregate().Error())
 		}
 	} else {
 		config = &types.Config{}
