@@ -47,17 +47,17 @@ func LoadConfigFromFile(filepath string) (*types.Config, error) {
 
 	err = yaml.Unmarshal(bytes, &config)
 	if err != nil {
-		return nil, fmt.Errorf("could not unmarshal config with path '%s': %w\nFix the reported YAML syntax or field types and retry. The file was left unchanged.", filepath, err)
+		return nil, fmt.Errorf("could not unmarshal config with path '%s': %w\nFix the reported YAML syntax or field types and retry. The file was left unchanged", filepath, err)
 	}
 	// If version is missing and kubeconfig stores are absent, check for
 	// legacy-only fields before attempting migration.
 	if len(config.Version) == 0 && len(config.KubeconfigStores) == 0 {
 		oldConfig := &types.ConfigOld{}
 		if err := yaml.Unmarshal(bytes, &oldConfig); err != nil {
-			return nil, fmt.Errorf("could not unmarshal config with path '%s': %w\nFix the reported YAML syntax or field types and retry. The file was left unchanged.", filepath, err)
+			return nil, fmt.Errorf("could not unmarshal config with path '%s': %w\nFix the reported YAML syntax or field types and retry. The file was left unchanged", filepath, err)
 		}
 		if !hasLegacyConfigFields(bytes) {
-			return nil, fmt.Errorf("switch config file %q is missing version and kubeconfigStores and does not contain legacy fields. Add version: v1alpha1 and kubeconfigStores, or restore the legacy kubeconfigPaths field. The file was left unchanged.", filepath)
+			return nil, fmt.Errorf("switch config file %q is missing version and kubeconfigStores and does not contain legacy fields. Add version: v1alpha1 and kubeconfigStores, or restore the legacy kubeconfigPaths field. The file was left unchanged", filepath)
 		}
 		return MigrateConfig(*oldConfig, filepath)
 	}
@@ -80,13 +80,13 @@ func hasLegacyConfigFields(data []byte) bool {
 func MigrateConfig(old types.ConfigOld, filename string) (*types.Config, error) {
 	for i, path := range old.KubeconfigPaths {
 		if path.Store != types.StoreKindFilesystem && path.Store != types.StoreKindVault {
-			return nil, fmt.Errorf("cannot migrate switch config file %q: kubeconfigPaths[%d].store %q is unsupported; use %q or %q. The file was left unchanged.", filename, i, path.Store, types.StoreKindFilesystem, types.StoreKindVault)
+			return nil, fmt.Errorf("cannot migrate switch config file %q: kubeconfigPaths[%d].store %q is unsupported; use %q or %q. The file was left unchanged", filename, i, path.Store, types.StoreKindFilesystem, types.StoreKindVault)
 		}
 	}
 
 	new := migration.ConvertConfiguration(old)
 	if errors := validation.ValidateConfig(&new); len(errors) > 0 {
-		return nil, fmt.Errorf("cannot migrate invalid switch config file %q: %s\nFix the listed configuration fields and retry. The file was left unchanged.", filename, errors.ToAggregate().Error())
+		return nil, fmt.Errorf("cannot migrate invalid switch config file %q: %s\nFix the listed configuration fields and retry. The file was left unchanged", filename, errors.ToAggregate().Error())
 	}
 
 	// First, copy the old configuration.

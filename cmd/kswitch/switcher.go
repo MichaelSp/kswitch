@@ -214,7 +214,7 @@ func initialize() ([]storetypes.KubeconfigStore, *types.Config, error) {
 
 	if config != nil {
 		if errList := validation.ValidateConfig(config); len(errList) > 0 {
-			return nil, nil, fmt.Errorf("switch configuration file %q contains errors: %s\nFix the listed fields and retry. The file was left unchanged.", configFilePath, errList.ToAggregate().Error())
+			return nil, nil, fmt.Errorf("switch configuration file %q contains errors: %s\nFix the listed fields and retry. The file was left unchanged", configFilePath, errList.ToAggregate().Error())
 		}
 	} else {
 		config = &types.Config{}
