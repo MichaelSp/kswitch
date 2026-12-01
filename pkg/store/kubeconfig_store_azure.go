@@ -79,11 +79,9 @@ func (s *AzureStore) initialize() error {
 	var options *arm.ClientOptions
 	if s.Config.Endpoint != nil {
 		options = &arm.ClientOptions{
-			ClientOptions: azcore.ClientOptions{
-				Cloud: cloud.Configuration{
-					Services: map[cloud.ServiceName]cloud.ServiceConfiguration{
-						cloud.ResourceManager: {Endpoint: *s.Config.Endpoint},
-					},
+			Cloud: cloud.Configuration{
+				Services: map[cloud.ServiceName]cloud.ServiceConfiguration{
+					cloud.ResourceManager: {Endpoint: *s.Config.Endpoint},
 				},
 			},
 		}

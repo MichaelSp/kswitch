@@ -117,8 +117,9 @@ func TestKubernetesStore_StartSearch_ByName(t *testing.T) {
 	})
 
 	_, err := fc.CoreV1().Secrets("kube-system").Create(context.Background(), &corev1.Secret{
-		ObjectMeta: metav1.ObjectMeta{Namespace: "kube-system", Name: "my-kubeconfig"},
-		Data:       map[string][]byte{"kubeconfig": []byte(sampleKubeconfig)},
+		Namespace: "kube-system",
+		Name:      "my-kubeconfig",
+		Data:      map[string][]byte{"kubeconfig": []byte(sampleKubeconfig)},
 	}, metav1.CreateOptions{})
 	if err != nil {
 		t.Fatal(err)
@@ -151,12 +152,10 @@ func TestKubernetesStore_StartSearch_ByLabelSelector(t *testing.T) {
 
 	for _, name := range []string{"cluster-a", "cluster-b"} {
 		_, err := fc.CoreV1().Secrets("prod").Create(context.Background(), &corev1.Secret{
-			ObjectMeta: metav1.ObjectMeta{
-				Namespace: "prod",
-				Name:      name,
-				Labels:    map[string]string{"app": "myapp"},
-			},
-			Data: map[string][]byte{"kubeconfig": []byte(sampleKubeconfig)},
+			Namespace: "prod",
+			Name:      name,
+			Labels:    map[string]string{"app": "myapp"},
+			Data:      map[string][]byte{"kubeconfig": []byte(sampleKubeconfig)},
 		}, metav1.CreateOptions{})
 		if err != nil {
 			t.Fatal(err)
@@ -186,8 +185,9 @@ func TestKubernetesStore_StartSearch_MissingKey_Skipped(t *testing.T) {
 	})
 
 	_, err := fc.CoreV1().Secrets("default").Create(context.Background(), &corev1.Secret{
-		ObjectMeta: metav1.ObjectMeta{Namespace: "default", Name: "no-such-key-secret"},
-		Data:       map[string][]byte{"other-key": []byte("data")},
+		Namespace: "default",
+		Name:      "no-such-key-secret",
+		Data:      map[string][]byte{"other-key": []byte("data")},
 	}, metav1.CreateOptions{})
 	if err != nil {
 		t.Fatal(err)
@@ -213,8 +213,9 @@ func TestKubernetesStore_StartSearch_AliasesInTags(t *testing.T) {
 	})
 
 	_, err := fc.CoreV1().Secrets("default").Create(context.Background(), &corev1.Secret{
-		ObjectMeta: metav1.ObjectMeta{Namespace: "default", Name: "aliased-secret"},
-		Data:       map[string][]byte{"kubeconfig": []byte(sampleKubeconfig)},
+		Namespace: "default",
+		Name:      "aliased-secret",
+		Data:      map[string][]byte{"kubeconfig": []byte(sampleKubeconfig)},
 	}, metav1.CreateOptions{})
 	if err != nil {
 		t.Fatal(err)
@@ -246,8 +247,9 @@ func TestKubernetesStore_GetKubeconfig_FullKubeconfig(t *testing.T) {
 	})
 
 	_, err := fc.CoreV1().Secrets("default").Create(context.Background(), &corev1.Secret{
-		ObjectMeta: metav1.ObjectMeta{Namespace: "default", Name: "my-kc"},
-		Data:       map[string][]byte{"kubeconfig": []byte(sampleKubeconfig)},
+		Namespace: "default",
+		Name:      "my-kc",
+		Data:      map[string][]byte{"kubeconfig": []byte(sampleKubeconfig)},
 	}, metav1.CreateOptions{})
 	if err != nil {
 		t.Fatal(err)
@@ -273,8 +275,9 @@ func TestKubernetesStore_GetKubeconfig_BearerToken(t *testing.T) {
 	})
 
 	_, err := fc.CoreV1().Secrets("default").Create(context.Background(), &corev1.Secret{
-		ObjectMeta: metav1.ObjectMeta{Namespace: "default", Name: "my-token"},
-		Data:       map[string][]byte{"token": []byte("my-bearer-token-value")},
+		Namespace: "default",
+		Name:      "my-token",
+		Data:      map[string][]byte{"token": []byte("my-bearer-token-value")},
 	}, metav1.CreateOptions{})
 	if err != nil {
 		t.Fatal(err)
@@ -302,8 +305,9 @@ func TestKubernetesStore_GetKubeconfig_PathParseFallback(t *testing.T) {
 	})
 
 	_, err := fc.CoreV1().Secrets("ns1").Create(context.Background(), &corev1.Secret{
-		ObjectMeta: metav1.ObjectMeta{Namespace: "ns1", Name: "secret1"},
-		Data:       map[string][]byte{"kubeconfig": []byte(sampleKubeconfig)},
+		Namespace: "ns1",
+		Name:      "secret1",
+		Data:      map[string][]byte{"kubeconfig": []byte(sampleKubeconfig)},
 	}, metav1.CreateOptions{})
 	if err != nil {
 		t.Fatal(err)

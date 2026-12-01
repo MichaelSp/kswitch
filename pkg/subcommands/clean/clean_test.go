@@ -96,7 +96,7 @@ func TestClean_FlushableStore(t *testing.T) {
 	setupTempKubeconfigDir(t)
 
 	flushable := &flushableStore{
-		fakeStore:  fakeStore{id: "fake.cached"},
+		id:         "fake.cached",
 		flushCount: 7,
 	}
 	stores := []storetypes.KubeconfigStore{flushable}
