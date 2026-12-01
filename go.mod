@@ -43,7 +43,7 @@ require (
 	github.com/gardener/gardener/pkg/apis v1.155.2
 	github.com/hashicorp/go-plugin v1.8.0
 	github.com/linode/linodego/v2 v2.11.0
-	github.com/ovh/go-ovh v1.9.0
+	github.com/ovh/go-ovh v1.10.0
 	github.com/sahilm/fuzzy v0.1.3
 	github.com/scaleway/scaleway-sdk-go v1.39.0
 	go.uber.org/goleak v1.3.0
