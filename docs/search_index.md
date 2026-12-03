@@ -27,6 +27,10 @@ The flag has to point to the file, not the directory).
 
 You can disable using a configured search index for the current request by using the flag `--no-index`.
 
+Run `kswitch refresh` (alias for `kswitch clean`) to remove temporary kubeconfigs,
+flush caches, and rebuild all configured search indexes using live discovery.
+This does not switch context. Remote stores may require authentication.
+
 ## Enable index for all stores
 
 The field `refreshIndexAfter` determines the time after which the tool should
