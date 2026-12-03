@@ -14,7 +14,6 @@ import (
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 	corev1 "k8s.io/api/core/v1"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
 	clientcmdapi "k8s.io/client-go/tools/clientcmd/api"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
@@ -44,19 +43,15 @@ var _ = Describe("GetShootClientConfig address filtering", func() {
 	BeforeEach(func() {
 		ctx = context.Background()
 		caCM = corev1.ConfigMap{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      shootName + ".ca-cluster",
-				Namespace: shootNamespace,
-			},
+			Name:      shootName + ".ca-cluster",
+			Namespace: shootNamespace,
 			Data: map[string]string{
 				"ca.crt": caData,
 			},
 		}
 		shoot = gardencorev1beta1.Shoot{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      shootName,
-				Namespace: shootNamespace,
-			},
+			Name:      shootName,
+			Namespace: shootNamespace,
 			Spec: gardencorev1beta1.ShootSpec{
 				Kubernetes: gardencorev1beta1.Kubernetes{Version: "1.28.0"},
 			},
