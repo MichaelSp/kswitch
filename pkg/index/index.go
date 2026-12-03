@@ -178,22 +178,11 @@ func (i *SearchIndex) Write(toWrite types.Index) error {
 }
 
 func (i *SearchIndex) Delete() error {
-	if _, err := os.Stat(i.indexStateFilepath); err != nil {
-		if os.IsNotExist(err) {
-			// occurs during first execution of the hook
-			return nil
+	for _, path := range []string{i.indexFilepath, i.indexStateFilepath} {
+		if err := os.Remove(path); err != nil && !os.IsNotExist(err) {
+			return err
 		}
-		return err
 	}
-
-	if err := os.Remove(i.indexFilepath); err != nil {
-		return err
-	}
-
-	if err := os.Remove(i.indexStateFilepath); err != nil {
-		return err
-	}
-
 	return nil
 }
 
