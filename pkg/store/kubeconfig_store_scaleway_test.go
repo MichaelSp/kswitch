@@ -191,11 +191,9 @@ func newTestScalewayStore(t *testing.T, api *scalewayFakeAPI) *ScalewayStore {
 	logger.SetOutput(&strings.Builder{})
 
 	return &ScalewayStore{
-		BaseStore: BaseStore{
-			Kind:            types.StoreKindScaleway,
-			KubeconfigStore: types.KubeconfigStore{Kind: types.StoreKindScaleway},
-			Logger:          logrus.NewEntry(logger),
-		},
+		Kind:               types.StoreKindScaleway,
+		KubeconfigStore:    types.KubeconfigStore{Kind: types.StoreKindScaleway},
+		Logger:             logrus.NewEntry(logger),
 		Client:             client,
 		DiscoveredClusters: newClusterCache[string, ScalewayKube](),
 	}
