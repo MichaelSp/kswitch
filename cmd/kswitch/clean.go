@@ -63,8 +63,8 @@ var (
 			if err := errors.Join(searchErrors...); err != nil {
 				return err
 			}
-			fmt.Fprintln(cmd.OutOrStdout(), "Refreshed search indexes.")
-			return nil
+			_, err = fmt.Fprintln(cmd.OutOrStdout(), "Refreshed search indexes.")
+			return err
 		},
 	}
 )
