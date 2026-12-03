@@ -45,7 +45,7 @@ require (
 	github.com/linode/linodego/v2 v2.11.0
 	github.com/ovh/go-ovh v1.10.0
 	github.com/sahilm/fuzzy v0.1.3
-	github.com/scaleway/scaleway-sdk-go v1.40.1
+	github.com/scaleway/scaleway-sdk-go v1.41.0
 	go.uber.org/goleak v1.3.0
 	golang.org/x/oauth2 v0.38.0
 	google.golang.org/grpc v1.86.0-dev
