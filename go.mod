@@ -15,7 +15,7 @@ require (
 	github.com/aws/smithy-go v1.28.12
 	github.com/bombsimon/logrusr/v4 v4.2.0
 	github.com/digitalocean/godo v1.247.0
-	github.com/exoscale/egoscale/v3 v3.1.66
+	github.com/exoscale/egoscale/v3 v3.1.67
 	github.com/gardener/gardener-extension-provider-openstack v1.59.1
 	github.com/gardener/gardener/pkg/apis v1.155.2
 	github.com/go-cmd/cmd v1.4.4
