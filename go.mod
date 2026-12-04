@@ -12,7 +12,7 @@ require (
 	github.com/Masterminds/semver/v3 v3.5.0
 	github.com/aws/aws-sdk-go-v2/config v1.33.24
 	github.com/aws/aws-sdk-go-v2/service/eks v1.105.9
-	github.com/aws/smithy-go v1.28.11
+	github.com/aws/smithy-go v1.28.12
 	github.com/bombsimon/logrusr/v4 v4.2.0
 	github.com/digitalocean/godo v1.247.0
 	github.com/exoscale/egoscale/v3 v3.1.66
