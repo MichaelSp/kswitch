@@ -14,7 +14,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/service/eks v1.106.0
 	github.com/aws/smithy-go v1.28.13
 	github.com/bombsimon/logrusr/v4 v4.2.0
-	github.com/digitalocean/godo v1.249.0
+	github.com/digitalocean/godo v1.250.0
 	github.com/exoscale/egoscale/v3 v3.1.67
 	github.com/gardener/gardener-extension-provider-openstack v1.59.1
 	github.com/gardener/gardener/pkg/apis v1.155.2
@@ -24,7 +24,6 @@ require (
 	github.com/hashicorp/vault/api v1.23.0
 	github.com/jedib0t/go-pretty/v6 v6.9.4
 	github.com/linode/linodego/v2 v2.11.0
-	github.com/linode/linodego/v3 v3.0.1
 	github.com/onsi/ginkgo/v2 v2.35.0
 	github.com/onsi/gomega v1.44.0
 	github.com/ovh/go-ovh v1.10.0
