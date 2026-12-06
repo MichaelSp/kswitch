@@ -607,8 +607,8 @@ github.com/raeperd/recvcheck v0.3.1 h1:p7nZMxiCWkdUtY2i3o+pv1h4fJCR5gpvqAXr9326h
 github.com/raeperd/recvcheck v0.3.1/go.mod h1:CbE7iRocQ4uc71JwpW/CPSh4BShnkre4A9Gb508RypU=
 github.com/rancher/norman v0.11.1 h1:Lm2nYtxqjEzDnv809ifhMXIWrjDC149/BuMqsVKSYds=
 github.com/rancher/norman v0.11.1/go.mod h1:dS+KvC0UuxuPaQ4jKaR/LXysO85YUW5mqtPt/GoYS0o=
-github.com/rancher/rancher/pkg/client v0.0.0-20260817061917-34138e9fd6a6 h1:lO5LqkH2oyuH/fmpLZRKRHgVFj91zrS8sulQ5xqeaMY=
-github.com/rancher/rancher/pkg/client v0.0.0-20260817061917-34138e9fd6a6/go.mod h1:ocyJVAF7RhHhpt00VnW5xexALpyscQj662BkaG52bFk=
+github.com/rancher/rancher/pkg/client v0.0.0-20261203150200-168cdb157671 h1:32aY/VW8wScnP44JxIuHQ26UYUWllmd4U8XG7/hS2VE=
+github.com/rancher/rancher/pkg/client v0.0.0-20261203150200-168cdb157671/go.mod h1:s1zw0dCIeWbtIlAPs62LSpIkioTVgvWc7DYAR0rycLQ=
 github.com/rancher/wrangler/v3 v3.8.0 h1:t+tE6dquqD4VIc9PEm6SZMAt5VTuCqUyWWEWL2PzCO0=
 github.com/rancher/wrangler/v3 v3.8.0/go.mod h1:Q3uCyt5yvT99SeNbksrSwxlWn8P4lu4WHenWQDzUa9E=
 github.com/rivo/uniseg v0.4.8-0.20261110175422-3a370411ca06 h1:e3d0GqpC//2tTV8c43tVSNmUS/NaR0JUXyqigUuc6Co=
