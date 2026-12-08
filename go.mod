@@ -23,8 +23,7 @@ require (
 	github.com/hashicorp/go-plugin v1.8.0
 	github.com/hashicorp/vault/api v1.23.0
 	github.com/jedib0t/go-pretty/v6 v6.9.4
-	github.com/linode/linodego/v3 v3.0.1
-	github.com/linode/linodego/v3 v3.0.1
+	github.com/linode/linodego/v2 v2.11.0
 	github.com/onsi/ginkgo/v2 v2.35.0
 	github.com/onsi/gomega v1.44.0
 	github.com/ovh/go-ovh v1.10.0
@@ -45,7 +44,7 @@ require (
 	k8s.io/client-go v0.37.3
 	k8s.io/klog/v2 v2.140.0
 	sigs.k8s.io/cluster-api v1.14.4
-	sigs.k8s.io/cluster-api/api v1.14.4
+	sigs.k8s.io/cluster-api/api v1.14.5
 	sigs.k8s.io/controller-runtime v0.25.3
 )
 
