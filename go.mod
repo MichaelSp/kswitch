@@ -14,7 +14,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/service/eks v1.106.0
 	github.com/aws/smithy-go v1.28.13
 	github.com/bombsimon/logrusr/v4 v4.2.0
-	github.com/digitalocean/godo v1.250.0
+	github.com/digitalocean/godo v1.252.0
 	github.com/exoscale/egoscale/v3 v3.1.68
 	github.com/gardener/gardener-extension-provider-openstack v1.59.1
 	github.com/gardener/gardener/pkg/apis v1.155.2
