@@ -24,6 +24,7 @@ require (
 	github.com/hashicorp/vault/api v1.23.0
 	github.com/jedib0t/go-pretty/v6 v6.9.6
 	github.com/linode/linodego/v2 v2.11.0
+	github.com/linode/linodego/v3 v3.1.0
 	github.com/onsi/ginkgo/v2 v2.38.0
 	github.com/onsi/gomega v1.45.1
 	github.com/ovh/go-ovh v1.10.0
