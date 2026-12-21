@@ -30,7 +30,7 @@ require (
 	github.com/rancher/norman v0.11.1
 	github.com/rancher/rancher/pkg/client v0.0.0-20261203150200-168cdb157671
 	github.com/sahilm/fuzzy v0.1.3
-	github.com/scaleway/scaleway-sdk-go v1.43.0
+	github.com/scaleway/scaleway-sdk-go v1.44.0
 	github.com/sirupsen/logrus v1.10.2
 	github.com/spf13/cobra v1.10.2
 	go.uber.org/goleak v1.3.0
