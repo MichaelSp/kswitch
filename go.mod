@@ -12,7 +12,7 @@ require (
 	github.com/Masterminds/semver/v3 v3.5.0
 	github.com/aws/aws-sdk-go-v2/config v1.34.2
 	github.com/aws/aws-sdk-go-v2/service/eks v1.108.2
-	github.com/aws/smithy-go v1.31.2
+	github.com/aws/smithy-go v1.32.0
 	github.com/bombsimon/logrusr/v4 v4.2.0
 	github.com/digitalocean/godo v1.260.0
 	github.com/exoscale/egoscale/v3 v3.1.69
@@ -24,7 +24,6 @@ require (
 	github.com/hashicorp/vault/api v1.23.0
 	github.com/jedib0t/go-pretty/v6 v6.9.6
 	github.com/linode/linodego/v2 v2.11.0
-	github.com/linode/linodego/v3 v3.1.0
 	github.com/onsi/ginkgo/v2 v2.39.1
 	github.com/onsi/gomega v1.47.2
 	github.com/ovh/go-ovh v1.10.0
