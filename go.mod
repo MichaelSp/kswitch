@@ -17,7 +17,7 @@ require (
 	github.com/digitalocean/godo v1.260.0
 	github.com/exoscale/egoscale/v3 v3.1.69
 	github.com/gardener/gardener-extension-provider-openstack v1.59.1
-	github.com/gardener/gardener/pkg/apis v1.156.0
+	github.com/gardener/gardener/pkg/apis v1.156.1
 	github.com/go-cmd/cmd v1.4.4
 	github.com/hashicorp/go-multierror v1.1.1
 	github.com/hashicorp/go-plugin v1.8.0

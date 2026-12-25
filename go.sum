@@ -233,8 +233,8 @@ github.com/gabriel-vasile/mimetype v1.4.15 h1:05iP/CYtZ/w455R/KZM6rZ5ieAdh99UPtd
 github.com/gabriel-vasile/mimetype v1.4.15/go.mod h1:azpTcoLcDZRNgFou5j+APrqQx9HqVPWa6ijYQIIVswQ=
 github.com/gardener/gardener-extension-provider-openstack v1.59.1 h1:AT63iFoF3fnjfLnVvSZ3zRUzrwBBINdS2NrV2ZtCjCE=
 github.com/gardener/gardener-extension-provider-openstack v1.59.1/go.mod h1:PKR9pTtdDRBWwdGEjEs1wsOoXw0TMvDoCNpGwHQBe9c=
-github.com/gardener/gardener/pkg/apis v1.156.0 h1:/jrw9YHOYFawnN23xmYzw42tKDkqGzkH1jF1PRNf3Do=
-github.com/gardener/gardener/pkg/apis v1.156.0/go.mod h1:2X5uGrZHcDCiSL7W3NiqsAsGd2ejdbtPxeJ9h3UcEDY=
+github.com/gardener/gardener/pkg/apis v1.156.1 h1:XqI1pAXYXn9Lr4wVScaru5RDbUMzi2bGW9Tf7p4XnaM=
+github.com/gardener/gardener/pkg/apis v1.156.1/go.mod h1:oVtq1bu8PZQD0YPTgomv+RYqLBlRC/29JseUOM42cw4=
 github.com/ghostiam/protogetter v1.0.2 h1:LODUypum0pUnmBE/PD3hll7vkX5OzSDy/ZMoofsDrU8=
 github.com/ghostiam/protogetter v1.0.2/go.mod h1:m/nMpC841v/KHpw7J3+R6h4aEStoeOPsGyU/HeNoPYY=
 github.com/gkampitakis/ciinfo v0.3.5 h1:DBDxDsyaU4NPX5cP9xb0GtrexgeVHprzN3GnJnESv4g=
