@@ -8,8 +8,7 @@ require (
 	charm.land/lipgloss/v2 v2.1.1
 	github.com/Azure/azure-sdk-for-go/sdk/azcore v1.24.1
 	github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0
-	github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/containerservice/armcontainerservice/v10 v10.0.0
-	github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/containerservice/armcontainerservice/v10 v10.0.0
+	github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/containerservice/armcontainerservice/v9 v9.8.0
 	github.com/Masterminds/semver/v3 v3.5.0
 	github.com/aws/aws-sdk-go-v2/config v1.34.3
 	github.com/aws/aws-sdk-go-v2/service/eks v1.108.3
@@ -24,9 +23,8 @@ require (
 	github.com/hashicorp/go-plugin v1.8.0
 	github.com/hashicorp/vault/api v1.23.0
 	github.com/jedib0t/go-pretty/v6 v6.10.0
-	github.com/linode/linodego/v3 v3.1.0
-	github.com/linode/linodego/v3 v3.1.0
-	github.com/onsi/ginkgo/v2 v2.40.2
+	github.com/linode/linodego/v2 v2.11.0
+	github.com/onsi/ginkgo/v2 v2.40.3
 	github.com/onsi/gomega v1.47.4
 	github.com/ovh/go-ovh v1.10.0
 	github.com/rancher/norman v0.11.1
