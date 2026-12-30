@@ -25,7 +25,7 @@ require (
 	github.com/jedib0t/go-pretty/v6 v6.10.0
 	github.com/linode/linodego/v2 v2.11.0
 	github.com/onsi/ginkgo/v2 v2.40.4
-	github.com/onsi/gomega v1.47.5
+	github.com/onsi/gomega v1.47.6
 	github.com/ovh/go-ovh v1.10.0
 	github.com/rancher/norman v0.11.1
 	github.com/rancher/rancher/pkg/client v0.0.0-20261203150200-168cdb157671
